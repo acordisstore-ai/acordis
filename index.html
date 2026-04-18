@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Acordis">
+<meta name="theme-color" content="#c9aee5">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Acordis System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #faf9fb;
+  --blush: #fce8f0;
+  --blush2: #f9d6e8;
+  --rose: #e8a0bf;
+  --rose-dark: #c4698f;
+  --lavender-light: #ede8f7;
+  --lavender: #c9aee5;
+  --lavender-mid: #a98dd4;
+  --lavender-dark: #7b5fa8;
+  --lavender-deep: #4a3270;
+  --text: #2a1f38;
+  --text2: #7a6b8a;
+  --text3: #b0a0c0;
+  --border: rgba(100,60,140,0.09);
+  --border-rose: rgba(200,100,140,0.18);
+  --shadow: 0 4px 24px rgba(100,60,160,0.08);
+  --shadow-card: 0 2px 16px rgba(100,60,160,0.06);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font: 'Jost', system-ui, sans-serif;
+  --nav-h: 68px;
+  --header-h: 60px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;font-size:16px}
+body{height:100%;background:var(--off-white);color:var(--text);font-family:var(--font);overflow:hidden;display:flex;flex-direction:column}
+
+/* ── HEADER ── */
+.app-header{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 20px;height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;padding-top:env(safe-area-inset-top,0);
+  box-shadow:var(--shadow-card);position:relative;z-index:50;
+}
+.logo-mark{display:flex;align-items:center;gap:10px}
+.logo-symbol{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--lavender),var(--rose));display:flex;align-items:center;justify-content:center}
+.logo-symbol span{color:white;font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1}
+.logo-text{font-family:var(--font-display);font-size:20px;font-weight:500;letter-spacing:0.5px;color:var(--text)}
+.logo-text em{font-style:italic;color:var(--lavender-dark)}
+.header-meta{display:flex;align-items:center;gap:16px}
+.header-kpi{text-align:right}
+.header-kpi-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3)}
+.header-kpi-val{font-size:14px;font-weight:600;font-family:var(--font-display);letter-spacing:0.3px}
+.header-kpi-val.pos{color:var(--lavender-dark)}
+.header-kpi-val.neg{color:var(--rose-dark)}
+
+/* ── SCROLL AREA ── */
+.app-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--off-white)}
+
+/* ── PAGES ── */
+.page{display:none;padding:20px 16px calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px)}
+.page.active{display:block}
+@media(min-width:768px){
+  .page{padding:28px 28px 40px;max-width:900px;margin:0 auto}
+  body{overflow:auto}
+  .app-scroll{overflow:visible}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0}
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  background:var(--white);border-top:1px solid var(--border);
+  display:flex;flex-shrink:0;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  z-index:100;box-shadow:0 -2px 16px rgba(100,60,160,0.06);
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:10px 4px 8px;border:none;background:none;cursor:pointer;
+  color:var(--text3);transition:color .2s;font-family:var(--font);
+}
+.nav-btn.active{color:var(--lavender-dark)}
+.nav-btn svg{width:20px;height:20px}
+.nav-btn span{font-size:9px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase}
+
+/* ── SECTION HEADER ── */
+.sec-header{margin-bottom:20px}
+.sec-title{font-family:var(--font-display);font-size:28px;font-weight:400;font-style:italic;color:var(--text);letter-spacing:0.3px}
+.sec-sub{font-size:12px;color:var(--text3);margin-top:3px;font-weight:300}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow-card)}
+.card-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);font-weight:500;margin-bottom:14px}
+.card-accent{background:linear-gradient(135deg,var(--lavender-light) 0%,var(--blush) 100%);border-color:var(--border-rose)}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.kpi-grid-3{grid-template-columns:repeat(3,1fr)}
+.kpi{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 12px;box-shadow:var(--shadow-card)}
+.kpi.hero{background:linear-gradient(135deg,var(--lavender-dark),var(--lavender-mid));border:none;grid-column:1/-1}
+.kpi-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:5px}
+.kpi.hero .kpi-label{color:rgba(255,255,255,0.65)}
+.kpi-val{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--text);line-height:1}
+.kpi.hero .kpi-val{color:white;font-size:28px}
+.kpi-val.pos{color:var(--lavender-dark)}
+.kpi-val.neg{color:var(--rose-dark)}
+.kpi-sub{font-size:10px;color:var(--text3);margin-top:3px}
+.kpi.hero .kpi-sub{color:rgba(255,255,255,0.55)}
+
+/* ── UPLOAD ── */
+.upload-zone{
+  border:1.5px dashed var(--lavender);border-radius:var(--radius);
+  padding:28px 20px;text-align:center;cursor:pointer;
+  background:var(--lavender-light);transition:all .2s;margin-bottom:14px;
+}
+.upload-zone:active,.upload-zone:hover{background:var(--blush);border-color:var(--rose)}
+.upload-icon{width:52px;height:52px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:var(--shadow-card)}
+.upload-icon svg{width:24px;height:24px;color:var(--lavender-dark)}
+.upload-title{font-family:var(--font-display);font-size:18px;font-weight:400;font-style:italic;margin-bottom:4px;color:var(--text)}
+.upload-sub{font-size:12px;color:var(--text2);font-weight:300}
+
+/* ── PREVIEW ── */
+.preview-img{width:100%;max-height:180px;object-fit:contain;border-radius:var(--radius-sm);background:var(--lavender-light)}
+.ai-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--lavender-light);border-radius:var(--radius-xs);margin-top:8px}
+.ai-dot{width:7px;height:7px;background:var(--lavender-mid);border-radius:50%;animation:breathe 1.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.ai-text{font-size:12px;color:var(--lavender-dark);font-style:italic}
+
+/* ── AI RESULT ── */
+.ai-result{background:linear-gradient(135deg,var(--lavender-light),var(--blush));border:1px solid var(--border-rose);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:12px;font-size:12px;color:var(--lavender-dark);font-style:italic}
+
+/* ── FORM ── */
+.form-group{margin-bottom:12px}
+.form-label{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text2);margin-bottom:6px;display:block;font-weight:500}
+.form-input{
+  width:100%;background:var(--off-white);border:1px solid var(--border);
+  border-radius:var(--radius-xs);padding:11px 14px;color:var(--text);
+  font-family:var(--font);font-size:14px;outline:none;transition:all .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.form-input:focus{border-color:var(--lavender);background:var(--white);box-shadow:0 0 0 3px rgba(201,174,229,0.15)}
+.form-input::placeholder{color:var(--text3)}
+select.form-input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b0a0c0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid-3{grid-template-columns:1fr 1fr 1fr}
+
+/* ── TYPE SELECTOR ── */
+.type-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.type-pill{
+  flex:1;min-width:80px;padding:10px 8px;border-radius:var(--radius-xs);
+  border:1px solid var(--border);background:var(--white);
+  color:var(--text2);font-family:var(--font);font-size:11px;font-weight:500;
+  cursor:pointer;text-align:center;transition:all .2s;
+}
+.type-pill .pill-icon{display:block;font-size:16px;margin-bottom:3px}
+.type-pill.active-entrada{background:var(--lavender-light);border-color:var(--lavender);color:var(--lavender-dark)}
+.type-pill.active-compra{background:var(--blush);border-color:var(--rose);color:var(--rose-dark)}
+.type-pill.active-despesa{background:#fff3f0;border-color:#fac0b0;color:#c06040}
+.type-pill.active-mkt{background:#f0fbf4;border-color:#90d4a8;color:#3a8058}
+
+/* ── CATEGORY TOGGLE ── */
+.cat-toggle{display:flex;background:var(--off-white);border-radius:var(--radius-xs);border:1px solid var(--border);overflow:hidden;margin-bottom:12px}
+.cat-btn{flex:1;padding:9px;border:none;background:none;font-family:var(--font);font-size:12px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s}
+.cat-btn.active{background:var(--lavender-dark);color:white}
+
+/* ── BUTTONS ── */
+.btn{width:100%;padding:14px;border-radius:var(--radius-xs);border:none;font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;letter-spacing:0.3px}
+.btn-primary{background:linear-gradient(135deg,var(--lavender-dark),var(--lavender-mid));color:white}
+.btn-primary:active{opacity:.85;transform:scale(0.98)}
+.btn-ghost{background:var(--white);color:var(--text2);border:1px solid var(--border);margin-top:8px}
+.btn-ghost:active{background:var(--off-white)}
+.btn-sm{padding:8px 16px;border-radius:var(--radius-xs);border:1px solid var(--border);background:var(--white);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .2s;white-space:nowrap}
+.btn-sm:hover{background:var(--lavender-light);border-color:var(--lavender);color:var(--lavender-dark)}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:10px;margin:18px 0}
+.div-line{flex:1;height:1px;background:var(--border)}
+.div-text{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+
+/* ── PRODUCT TABLE ── */
+.product-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.product-item:last-child{border-bottom:none}
+.prod-avatar{width:40px;height:40px;border-radius:var(--radius-xs);background:var(--lavender-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.prod-info{flex:1;min-width:0}
+.prod-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-meta{font-size:11px;color:var(--text2);margin-top:1px}
+.prod-price{text-align:right;flex-shrink:0}
+.prod-sale{font-size:14px;font-weight:600;color:var(--lavender-dark);font-family:var(--font-display)}
+.prod-cost{font-size:10px;color:var(--text3)}
+.prod-badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:999px;font-weight:600;letter-spacing:0.3px;margin-top:2px}
+.badge-stock{background:var(--lavender-light);color:var(--lavender-dark)}
+.badge-mkt{background:#f0fbf4;color:#3a8058}
+.badge-zero{background:#fff0f0;color:#c06060}
+.badge-low{background:#fff8f0;color:#c08040}
+
+/* ── TRANSACTION LIST ── */
+.tx-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.tx-item:last-child{border-bottom:none}
+.tx-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tx-dot.entrada{background:var(--lavender-mid)}
+.tx-dot.compra{background:var(--rose)}
+.tx-dot.despesa{background:#f0a090}
+.tx-dot.mkt{background:#70c090}
+.tx-body{flex:1;min-width:0}
+.tx-desc{font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-meta{font-size:11px;color:var(--text3);margin-top:1px}
+.tx-amt{font-family:var(--font-display);font-size:14px;font-weight:500;flex-shrink:0;text-align:right}
+.tx-amt.pos{color:var(--lavender-dark)}
+.tx-amt.neg{color:var(--rose-dark)}
+
+/* ── MONTH TABS ── */
+.month-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.month-tabs::-webkit-scrollbar{display:none}
+.month-tab{flex-shrink:0;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--white);font-size:11px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s;white-space:nowrap}
+.month-tab.active{background:var(--lavender-dark);color:white;border-color:var(--lavender-dark)}
+
+/* ── PERIOD TABS ── */
+.period-tabs{display:flex;background:var(--off-white);border:1px solid var(--border);border-radius:var(--radius-xs);overflow:hidden;margin-bottom:16px}
+.period-tab{flex:1;padding:9px;border:none;background:none;font-family:var(--font);font-size:11px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s}
+.period-tab.active{background:var(--lavender-dark);color:white}
+
+/* ── CHART ── */
+.chart-wrap{margin:4px 0 8px;position:relative}
+.bar-group{display:flex;align-items:flex-end;gap:3px;height:100px;padding:0 2px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;transition:height .4s ease;min-height:2px}
+.bar-label{font-size:9px;color:var(--text3);white-space:nowrap}
+.bar-legend{display:flex;gap:12px;justify-content:center;margin-top:8px}
+.bar-leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text2)}
+.bar-leg-dot{width:8px;height:8px;border-radius:2px}
+.line-chart-svg{width:100%;overflow:visible}
+
+/* ── PROGRESS ── */
+.progress-wrap{margin:8px 0}
+.progress-track{background:var(--off-white);border-radius:999px;height:8px;overflow:hidden;border:1px solid var(--border)}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lavender),var(--rose));transition:width .5s ease}
+.progress-labels{display:flex;justify-content:space-between;margin-top:5px}
+.progress-labels span{font-size:10px;color:var(--text3)}
+.progress-labels strong{font-size:10px;color:var(--lavender-dark);font-weight:600}
+
+/* ── META ROW ── */
+.meta-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.meta-row:last-child{border-bottom:none}
+.meta-key{font-size:12px;color:var(--text2)}
+.meta-val{font-size:13px;font-weight:500;color:var(--text);font-family:var(--font-display)}
+.meta-val.pos{color:var(--lavender-dark)}
+.meta-val.neg{color:var(--rose-dark)}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(40,20,60,0.45);z-index:200;align-items:flex-end;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal-sheet{background:var(--white);border-radius:24px 24px 0 0;width:100%;padding:20px 20px calc(env(safe-area-inset-bottom,16px)+20px);max-height:88vh;overflow-y:auto;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--lavender-light);border-radius:2px;margin:0 auto 18px}
+.modal-title{font-family:var(--font-display);font-size:22px;font-style:italic;font-weight:400;margin-bottom:16px;color:var(--text)}
+@media(min-width:768px){
+  .modal-overlay{align-items:center}
+  .modal-sheet{border-radius:24px;max-width:520px;margin:auto;padding:28px;max-height:80vh}
+  .modal-handle{display:none}
+}
+
+/* ── MARGIN SLIDER ── */
+.margin-control{display:flex;align-items:center;gap:10px;margin:6px 0}
+.margin-control input[type=range]{flex:1;-webkit-appearance:none;height:4px;background:var(--lavender-light);border-radius:2px;outline:none}
+.margin-control input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--lavender-dark);cursor:pointer;box-shadow:0 2px 6px rgba(100,60,160,0.25)}
+.margin-val{font-size:14px;font-weight:600;color:var(--lavender-dark);min-width:38px;text-align:right}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:40px 20px}
+.empty-icon{font-size:44px;margin-bottom:10px;opacity:.35}
+.empty-text{font-size:14px;color:var(--text3);font-style:italic;font-family:var(--font-display)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:calc(var(--nav-h) + 12px);left:50%;transform:translateX(-50%) translateY(10px);background:var(--lavender-dark);color:white;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── ALERT BOX ── */
+.alert-box{border-radius:var(--radius-xs);padding:12px 14px;margin-bottom:12px;font-size:12px}
+.alert-info{background:var(--lavender-light);color:var(--lavender-dark);border:1px solid rgba(201,174,229,0.3)}
+.alert-warn{background:#fff8f0;color:#c08040;border:1px solid #f0d0a0}
+.alert-success{background:#f0fbf4;color:#3a8058;border:1px solid #90d4a8}
+
+/* ── TABS ROW ── */
+.tabs-row{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs-row::-webkit-scrollbar{display:none}
+.tab-chip{flex-shrink:0;padding:6px 16px;border-radius:999px;border:1px solid var(--border);font-size:12px;font-weight:500;color:var(--text2);cursor:pointer;background:var(--white);transition:all .2s}
+.tab-chip.active{background:var(--lavender-dark);color:white;border-color:transparent}
+
+/* ── DRE TABLE ── */
+.dre-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.dre-row:last-child{border-bottom:none}
+.dre-row.total{font-weight:600;padding:10px 0}
+.dre-row.total .dre-label{color:var(--text)}
+.dre-label{color:var(--text2);flex:1}
+.dre-val{font-family:var(--font-display);font-weight:500;font-size:14px}
+.dre-val.pos{color:var(--lavender-dark)}
+.dre-val.neg{color:var(--rose-dark)}
+
+/* ── GOAL SETTING ── */
+.goal-month{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px}
+.goal-month-name{font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text2);margin-bottom:8px;font-weight:500}
+
+/* ── TAG ── */
+.tag{display:inline-block;font-size:9px;padding:2px 8px;border-radius:999px;font-weight:600;letter-spacing:0.3px;margin-left:6px}
+.tag-tax{background:var(--lavender-light);color:var(--lavender-dark)}
+.tag-mkt{background:#f0fbf4;color:#3a8058}
+
+/* ── PROFIT INDICATOR ── */
+.profit-ring-wrap{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.profit-ring-label{font-size:11px;color:var(--text3);margin-top:6px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* Responsive desktop tweaks */
+@media(min-width:768px){
+  .kpi-grid{grid-template-columns:repeat(4,1fr)}
+  .kpi.hero{grid-column:auto}
+  .form-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="logo-mark">
+    <div class="logo-symbol"><span>A</span></div>
+    <div class="logo-text">Acordis <em>System</em></div>
+  </div>
+  <div class="header-meta">
+    <div class="header-kpi">
+      <div class="header-kpi-label">Mês</div>
+      <div class="header-kpi-val" id="h-mes">R$ 0</div>
+    </div>
+    <div class="header-kpi">
+      <div class="header-kpi-label">Lucro</div>
+      <div class="header-kpi-val pos" id="h-lucro">R$ 0</div>
+    </div>
+  </div>
+</header>
+
+<!-- SCROLL AREA -->
+<div class="app-scroll" id="appScroll">
+
+  <!-- ══ PAGE: LANÇAR ══ -->
+  <div class="page active" id="page-lancar">
+    <div class="sec-header">
+      <div class="sec-title">Novo Lançamento</div>
+      <div class="sec-sub">Envie um comprovante ou registre manualmente</div>
+    </div>
+
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <div class="upload-title">Enviar comprovante</div>
+      <div class="upload-sub">Nota fiscal · PIX · Boleto · Recibo</div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none" onchange="handleFile(event)">
+
+    <div id="previewWrap" style="display:none;margin-bottom:14px">
+      <img class="preview-img" id="previewImg" src="" alt="">
+      <div class="ai-bar" id="aiBar">
+        <div class="ai-dot"></div>
+        <div class="ai-text">Lendo o comprovante com inteligência artificial…</div>
+      </div>
+    </div>
+
+    <div id="aiResultBox" class="ai-result" style="display:none"></div>
+
+    <div id="mainForm" style="display:none">
+      <div class="type-pills" id="typePills">
+        <button class="type-pill" id="tp-entrada" onclick="setTipo('entrada')"><span class="pill-icon">💜</span>Venda</button>
+        <button class="type-pill" id="tp-compra" onclick="setTipo('compra')"><span class="pill-icon">🛍️</span>Compra</button>
+        <button class="type-pill" id="tp-despesa" onclick="setTipo('despesa')"><span class="pill-icon">💸</span>Despesa</button>
+        <button class="type-pill" id="tp-mkt" onclick="setTipo('mkt')"><span class="pill-icon">🌿</span>Marketing</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Data</label>
+          <input type="date" class="form-input" id="f-data">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Valor (R$)</label>
+          <input type="number" class="form-input" id="f-valor" placeholder="0,00" step="0.01" min="0" inputmode="decimal">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descrição</label>
+        <input type="text" class="form-input" id="f-desc" placeholder="Ex: Venda Shopee, Fornecedor XYZ…">
+      </div>
+
+      <!-- Product fields (compra/mkt) -->
+      <div id="prodFields" style="display:none">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Produto</label>
+            <input type="text" class="form-input" id="f-prod" list="prodSuggestions" placeholder="Nome da peça">
+            <datalist id="prodSuggestions"></datalist>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Quantidade</label>
+            <input type="number" class="form-input" id="f-qty" placeholder="0" min="1" inputmode="numeric">
+          </div>
+        </div>
+        <div id="compraExtra" style="display:none">
+          <div class="form-group">
+            <label class="form-label">Custo unitário (R$) — calculado automaticamente</label>
+            <input type="number" class="form-input" id="f-custo-unit" placeholder="Auto" step="0.01" min="0" inputmode="decimal" readonly style="background:var(--lavender-light);color:var(--lavender-dark)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Margem de Lucro Desejada</label>
+            <div class="margin-control">
+              <input type="range" min="5" max="300" value="60" id="f-margem" oninput="calcPreco()">
+              <span class="margin-val" id="f-margem-val">60%</span>
+            </div>
+            <div class="alert-info alert-box" id="precoSugestao">Preço sugerido de venda: —</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destino do estoque</label>
+            <div class="cat-toggle">
+              <button class="cat-btn active" id="cat-venda" onclick="setCat('venda')">📦 Para Venda</button>
+              <button class="cat-btn" id="cat-mkt" onclick="setCat('mkt')">🌿 Marketing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Imposto / categoria despesa -->
+      <div id="despesaExtra" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Categoria</label>
+          <select class="form-input" id="f-catdesp">
+            <option value="imposto">Imposto / Tributo</option>
+            <option value="marketing">Marketing / Tráfego pago</option>
+            <option value="plataforma">Plataforma / Marketplace</option>
+            <option value="logistica">Logística / Frete</option>
+            <option value="fixo">Custo Fixo (aluguel, salário…)</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="confirmar()">Registrar lançamento</button>
+      <button class="btn btn-ghost" onclick="cancelarForm()">Cancelar</button>
+    </div>
+
+    <div class="divider"><div class="div-line"></div><div class="div-text">ou manual</div><div class="div-line"></div></div>
+
+    <!-- Manual quick form -->
+    <div id="manualQuick">
+      <div class="type-pills">
+        <button class="type-pill" id="mq-entrada" onclick="setMqTipo('entrada')"><span class="pill-icon">💜</span>Venda</button>
+        <button class="type-pill" id="mq-compra" onclick="setMqTipo('compra')"><span class="pill-icon">🛍️</span>Compra</button>
+        <button class="type-pill" id="mq-despesa" onclick="setMqTipo('despesa')"><span class="pill-icon">💸</span>Despesa</button>
+        <button class="type-pill" id="mq-mkt" onclick="setMqTipo('mkt')"><span class="pill-icon">🌿</span>Marketing</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Data</label>
+          <input type="date" class="form-input" id="mq-data">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Valor (R$)</label>
+          <input type="number" class="form-input" id="mq-valor" placeholder="0,00" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descrição</label>
+        <input type="text" class="form-input" id="mq-desc" placeholder="Descrição">
+      </div>
+      <div id="mq-prodFields" style="display:none">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Produto</label>
+            <input type="text" class="form-input" id="mq-prod" list="prodSuggestions" placeholder="Nome da peça">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Qtd</label>
+            <input type="number" class="form-input" id="mq-qty" placeholder="0" min="1" inputmode="numeric">
+          </div>
+        </div>
+        <div id="mq-compraExtra" style="display:none">
+          <div class="form-group">
+            <label class="form-label">Margem de Lucro</label>
+            <div class="margin-control">
+              <input type="range" min="5" max="300" value="60" id="mq-margem" oninput="mqCalcPreco()">
+              <span class="margin-val" id="mq-margem-val">60%</span>
+            </div>
+            <div class="alert-info alert-box" id="mq-precoSug">Preço sugerido: —</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destino</label>
+            <div class="cat-toggle">
+              <button class="cat-btn active" id="mq-cat-venda" onclick="setMqCat('venda')">📦 Para Venda</button>
+              <button class="cat-btn" id="mq-cat-mkt" onclick="setMqCat('mkt')">🌿 Marketing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="mq-despExtra" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Categoria</label>
+          <select class="form-input" id="mq-catdesp">
+            <option value="imposto">Imposto / Tributo</option>
+            <option value="marketing">Marketing / Tráfego pago</option>
+            <option value="plataforma">Plataforma / Marketplace</option>
+            <option value="logistica">Logística / Frete</option>
+            <option value="fixo">Custo Fixo</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="addManual()">Registrar</button>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: PRODUTOS ══ -->
+  <div class="page" id="page-produtos">
+    <div class="sec-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div class="sec-title">Produtos</div>
+        <div class="sec-sub">Estoque · Preços · Margens</div>
+      </div>
+      <button class="btn-sm" onclick="openAddProduct()">+ Produto</button>
+    </div>
+
+    <div class="tabs-row">
+      <div class="tab-chip active" id="ptab-todos" onclick="filterProds('todos')">Todos</div>
+      <div class="tab-chip" id="ptab-venda" onclick="filterProds('venda')">Para Venda</div>
+      <div class="tab-chip" id="ptab-mkt" onclick="filterProds('mkt')">Marketing</div>
+      <div class="tab-chip" id="ptab-baixo" onclick="filterProds('baixo')">Estoque Baixo</div>
+    </div>
+
+    <div class="card" id="prodList">
+      <div class="empty"><div class="empty-icon">🧘</div><div class="empty-text">Nenhum produto cadastrado</div></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: FLUXO ══ -->
+  <div class="page" id="page-fluxo">
+    <div class="sec-header">
+      <div class="sec-title">Fluxo de Caixa</div>
+      <div class="sec-sub">Entradas e saídas detalhadas</div>
+    </div>
+
+    <div class="month-tabs" id="fluxoMonthTabs"></div>
+
+    <div class="kpi-grid" id="fluxoKpis"></div>
+
+    <div class="card" id="fluxoList">
+      <div class="empty"><div class="empty-icon">✨</div><div class="empty-text">Nenhum lançamento ainda</div></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: METAS ══ -->
+  <div class="page" id="page-metas">
+    <div class="sec-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div class="sec-title">Metas</div>
+        <div class="sec-sub">Objetivos mensais de vendas</div>
+      </div>
+      <button class="btn-sm" onclick="openMetaEdit()">Editar</button>
+    </div>
+
+    <div id="metaCurrentCard" class="card card-accent">
+      <div class="card-title">Meta do Mês Atual</div>
+      <div id="metaCurrentContent"></div>
+    </div>
+
+    <div class="card" id="metaAllCard">
+      <div class="card-title">Metas Anuais</div>
+      <div id="metaListContent"></div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: DASHBOARD ══ -->
+  <div class="page" id="page-dash">
+    <div class="sec-header">
+      <div class="sec-title">Dashboard</div>
+      <div class="sec-sub">Visão financeira completa</div>
+    </div>
+
+    <div class="period-tabs">
+      <button class="period-tab active" id="dash-mes" onclick="setDashPeriod('mes')">Mês</button>
+      <button class="period-tab" id="dash-tri" onclick="setDashPeriod('trimestre')">Trimestre</button>
+      <button class="period-tab" id="dash-ano" onclick="setDashPeriod('ano')">Ano</button>
+    </div>
+
+    <div class="kpi-grid" id="dashKpis"></div>
+
+    <div class="card">
+      <div class="card-title">Receita × Despesas</div>
+      <div class="chart-wrap">
+        <div class="bar-group" id="barChart"></div>
+        <div class="bar-legend">
+          <div class="bar-leg-item"><div class="bar-leg-dot" style="background:var(--lavender-mid)"></div>Receita</div>
+          <div class="bar-leg-item"><div class="bar-leg-dot" style="background:var(--rose)"></div>Despesas</div>
+          <div class="bar-leg-item"><div class="bar-leg-dot" style="background:#70c090"></div>Lucro</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">DRE Resumido</div>
+      <div id="dreContent"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Diagnóstico &amp; Projeção</div>
+      <div id="diagContent"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Configurações Fiscais</div>
+      <div class="form-group">
+        <label class="form-label">Regime Tributário</label>
+        <select class="form-input" id="cfg-regime" onchange="saveCfg()">
+          <option value="simples6">Simples Nacional — 6%</option>
+          <option value="simples8">Simples Nacional — 8%</option>
+          <option value="presumido">Lucro Presumido — ~13%</option>
+          <option value="mei">MEI — R$ fixo mensal</option>
+        </select>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Taxa Marketplace (%)</label>
+          <input type="number" class="form-input" id="cfg-mkt-taxa" value="15" min="0" max="50" step="0.1" onchange="saveCfg()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Taxa Gateway (%)</label>
+          <input type="number" class="form-input" id="cfg-gateway" value="3.5" min="0" max="10" step="0.1" onchange="saveCfg()">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveCfg();toast('Configurações salvas!')">Salvar configurações</button>
+    </div>
+  </div>
+
+</div><!-- end app-scroll -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-lancar" onclick="goTo('lancar')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    <span>Lançar</span>
+  </button>
+  <button class="nav-btn" id="nav-produtos" onclick="goTo('produtos')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span>Produtos</span>
+  </button>
+  <button class="nav-btn" id="nav-fluxo" onclick="goTo('fluxo')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span>Fluxo</span>
+  </button>
+  <button class="nav-btn" id="nav-metas" onclick="goTo('metas')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    <span>Metas</span>
+  </button>
+  <button class="nav-btn" id="nav-dash" onclick="goTo('dash')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Dashboard</span>
+  </button>
+</nav>
+
+<!-- MODAL: Add/Edit Product -->
+<div class="modal-overlay" id="modalProduct">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalProductTitle">Novo Produto</div>
+    <div class="form-group">
+      <label class="form-label">Nome do produto</label>
+      <input type="text" class="form-input" id="mp-nome" placeholder="Ex: Legging Fitness Premium">
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Custo unitário (R$)</label>
+        <input type="number" class="form-input" id="mp-custo" placeholder="0,00" step="0.01" inputmode="decimal" oninput="mpCalcPreco()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Estoque (un.)</label>
+        <input type="number" class="form-input" id="mp-qty" placeholder="0" min="0" inputmode="numeric">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Margem de Lucro</label>
+      <div class="margin-control">
+        <input type="range" min="5" max="300" value="60" id="mp-margem" oninput="mpCalcPreco()">
+        <span class="margin-val" id="mp-margem-val">60%</span>
+      </div>
+    </div>
+    <div class="alert-info alert-box" id="mp-precoSug">Preço sugerido: —</div>
+    <div class="form-group">
+      <label class="form-label">Preço de venda (R$)</label>
+      <input type="number" class="form-input" id="mp-preco" placeholder="0,00" step="0.01" inputmode="decimal">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Destino</label>
+      <div class="cat-toggle">
+        <button class="cat-btn active" id="mp-cat-venda" onclick="setMpCat('venda')">📦 Para Venda</button>
+        <button class="cat-btn" id="mp-cat-mkt" onclick="setMpCat('mkt')">🌿 Marketing</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Emoji / Ícone</label>
+      <input type="text" class="form-input" id="mp-emoji" placeholder="Ex: 👟" maxlength="2">
+    </div>
+    <input type="hidden" id="mp-id">
+    <button class="btn btn-primary" onclick="saveProduct()">Salvar produto</button>
+    <button class="btn btn-ghost" onclick="closeModal('modalProduct')">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL: Edit Metas -->
+<div class="modal-overlay" id="modalMeta">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Definir Metas de Vendas</div>
+    <div id="metaFormContent"></div>
+    <button class="btn btn-primary" onclick="saveMetas()">Salvar metas</button>
+    <button class="btn btn-ghost" onclick="closeModal('modalMeta')">Cancelar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA LAYER
+// ══════════════════════════════════════════════
+const KEYS = { entries:'acordis-entries-v1', products:'acordis-products-v1', metas:'acordis-metas-v1', cfg:'acordis-cfg-v1' };
+let entries=[], products={}, metas={}, cfg={};
+
+function save(key){ try{localStorage.setItem(KEYS[key], JSON.stringify(eval(key)))}catch(e){} }
+function loadAll(){
+  try{const d=localStorage.getItem(KEYS.entries);if(d)entries=JSON.parse(d)}catch(e){entries=[]}
+  try{const d=localStorage.getItem(KEYS.products);if(d)products=JSON.parse(d)}catch(e){products={}}
+  try{const d=localStorage.getItem(KEYS.metas);if(d)metas=JSON.parse(d)}catch(e){metas={}}
+  try{const d=localStorage.getItem(KEYS.cfg);if(d)cfg=JSON.parse(d)}catch(e){cfg={}}
+  cfg = Object.assign({regime:'simples6', mktTaxa:15, gateway:3.5}, cfg);
+}
+
+// ══════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════
+const today = new Date().toISOString().split('T')[0];
+const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MESES_FULL = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const EMOJIS = {legging:'👖',top:'👙',shorts:'🩳',conjunto:'✨',acessorio:'💜',outro:'🏷️'};
+
+function fmt(v){return 'R$ '+Math.abs(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtShort(v){if(Math.abs(v)>=1000)return 'R$ '+(v/1000).toFixed(1)+'k';return fmt(v)}
+function fmtD(d){if(!d)return '';const[y,m,dd]=d.split('-');return `${dd}/${m}/${y.slice(2)}`}
+function yearMonth(d){if(!d)return '';return d.slice(0,7)}
+function taxRate(){const map={simples6:.06,simples8:.08,presumido:.13,mei:.02};return map[cfg.regime]||.06}
+function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+function getMonthEntries(ym){return entries.filter(e=>yearMonth(e.data)===ym)}
+function monthRevenue(ym){return getMonthEntries(ym).filter(e=>e.tipo==='entrada').reduce((s,e)=>s+e.valor,0)}
+function monthExpenses(ym){return getMonthEntries(ym).filter(e=>e.tipo!=='entrada').reduce((s,e)=>s+e.valor,0)}
+function monthProfit(ym){return monthRevenue(ym)-monthExpenses(ym)}
+function currentYM(){return today.slice(0,7)}
+function allMonths(){
+  const set=new Set(entries.map(e=>yearMonth(e.data)));
+  if(!set.size) set.add(currentYM());
+  return [...set].sort();
+}
+
+// Tax auto-entry: when registering a sale, optionally log tax
+function taxForSale(valor){return valor*taxRate()}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.getElementById('nav-'+page).classList.add('active');
+  document.getElementById('appScroll').scrollTop=0;
+  if(page==='fluxo')renderFluxo();
+  if(page==='produtos')renderProducts();
+  if(page==='metas')renderMetas();
+  if(page==='dash'){renderDash();loadCfgUI()}
+}
+
+// ══════════════════════════════════════════════
+// FILE / AI
+// ══════════════════════════════════════════════
+function handleFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    document.getElementById('previewWrap').style.display='block';
+    document.getElementById('previewImg').src=ev.target.result;
+    document.getElementById('aiBar').style.display='flex';
+    document.getElementById('mainForm').style.display='none';
+    document.getElementById('aiResultBox').style.display='none';
+    analyzeImage(ev.target.result);
+  };
+  reader.readAsDataURL(file);
+  e.target.value='';
+}
+
+async function analyzeImage(dataUrl){
+  const base64=dataUrl.split(',')[1];
+  const mediaType=dataUrl.split(';')[0].split(':')[1];
+  const prodNames=Object.values(products).map(p=>p.nome).join(', ')||'legging, top, shorts, conjunto';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:900,
+        messages:[{role:'user',content:[
+          {type:'image',source:{type:'base64',media_type:mediaType,data:base64}},
+          {type:'text',text:`Analise este comprovante de uma loja de moda fitness. Produtos conhecidos: ${prodNames}. Responda APENAS JSON sem markdown:
+{"data":"${today}","descricao":"texto curto","valor":0.00,"tipo":"entrada|compra|despesa|mkt","produto":"nome se compra/mkt","quantidade":0,"custoUnit":0.00,"catDesp":"imposto|marketing|plataforma|logistica|fixo|outro","confianca":"1 frase do que identificou"}
+Regras: entrada=venda/pix recebido, compra=mercadoria para estoque, despesa=conta/taxa/fixo, mkt=peça destinada a marketing. custoUnit=valor/quantidade se compra.`}
+        ]}]
+      })
+    });
+    const data=await res.json();
+    const txt=data.content.filter(c=>c.type==='text').map(c=>c.text).join('');
+    const parsed=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    fillMainForm(parsed);
+  }catch(err){
+    fillMainForm({data:today,descricao:'',valor:0,tipo:'despesa',produto:'',quantidade:0,custoUnit:0,catDesp:'outro',confianca:'Não consegui ler o comprovante. Preencha manualmente.'});
+  }
+}
+
+function fillMainForm(d){
+  document.getElementById('aiBar').style.display='none';
+  document.getElementById('mainForm').style.display='block';
+  if(d.confianca){
+    const box=document.getElementById('aiResultBox');
+    box.style.display='block';
+    box.textContent='🤖 '+d.confianca;
+  }
+  document.getElementById('f-data').value=d.data||today;
+  document.getElementById('f-desc').value=d.descricao||'';
+  document.getElementById('f-valor').value=d.valor||'';
+  document.getElementById('f-prod').value=d.produto||'';
+  document.getElementById('f-qty').value=d.quantidade||'';
+  if(d.catDesp)document.getElementById('f-catdesp').value=d.catDesp;
+  setTipo(d.tipo||'despesa');
+  if(d.custoUnit&&d.custoUnit>0){
+    document.getElementById('f-custo-unit').value=d.custoUnit.toFixed(2);
+    calcPreco();
+  }
+}
+
+// ══════════════════════════════════════════════
+// TIPO SELECTORS
+// ══════════════════════════════════════════════
+let currentTipo='', currentCat='venda';
+function setTipo(t){
+  currentTipo=t;
+  ['entrada','compra','despesa','mkt'].forEach(x=>{
+    const b=document.getElementById('tp-'+x);
+    if(b)b.className='type-pill'+(x===t?' active-'+x:'');
+  });
+  document.getElementById('prodFields').style.display=(t==='compra'||t==='mkt')?'block':'none';
+  document.getElementById('compraExtra').style.display=t==='compra'?'block':'none';
+  document.getElementById('despesaExtra').style.display=t==='despesa'?'block':'none';
+  if(t==='compra'||t==='mkt')updateProdSuggestions();
+}
+
+function setCat(c){
+  currentCat=c;
+  document.getElementById('cat-venda').className='cat-btn'+(c==='venda'?' active':'');
+  document.getElementById('cat-mkt').className='cat-btn'+(c==='mkt'?' active':'');
+}
+
+let mqTipo='', mqCat='venda';
+function setMqTipo(t){
+  mqTipo=t;
+  ['entrada','compra','despesa','mkt'].forEach(x=>{
+    const b=document.getElementById('mq-'+x);
+    if(b)b.className='type-pill'+(x===t?' active-'+x:'');
+  });
+  document.getElementById('mq-prodFields').style.display=(t==='compra'||t==='mkt')?'block':'none';
+  document.getElementById('mq-compraExtra').style.display=t==='compra'?'block':'none';
+  document.getElementById('mq-despExtra').style.display=t==='despesa'?'block':'none';
+  if(t==='compra'||t==='mkt')updateProdSuggestions();
+}
+function setMqCat(c){
+  mqCat=c;
+  document.getElementById('mq-cat-venda').className='cat-btn'+(c==='venda'?' active':'');
+  document.getElementById('mq-cat-mkt').className='cat-btn'+(c==='mkt'?' active':'');
+}
+
+// ══════════════════════════════════════════════
+// PRICE CALC
+// ══════════════════════════════════════════════
+function calcPreco(){
+  const custo=parseFloat(document.getElementById('f-custo-unit').value)||0;
+  const margem=parseInt(document.getElementById('f-margem').value)||60;
+  document.getElementById('f-margem-val').textContent=margem+'%';
+  if(custo>0){
+    const preco=custo*(1+margem/100);
+    document.getElementById('precoSugestao').textContent=`Preço sugerido de venda: ${fmt(preco)} (custo ${fmt(custo)} + ${margem}% margem)`;
+  }
+}
+function mqCalcPreco(){
+  const valor=parseFloat(document.getElementById('mq-valor').value)||0;
+  const qty=parseInt(document.getElementById('mq-qty').value)||1;
+  const custo=qty>0?valor/qty:0;
+  const margem=parseInt(document.getElementById('mq-margem').value)||60;
+  document.getElementById('mq-margem-val').textContent=margem+'%';
+  if(custo>0){
+    const preco=custo*(1+margem/100);
+    document.getElementById('mq-precoSug').textContent=`Preço sugerido: ${fmt(preco)} (custo unitário ${fmt(custo)} + ${margem}%)`;
+  }
+}
+function mpCalcPreco(){
+  const custo=parseFloat(document.getElementById('mp-custo').value)||0;
+  const margem=parseInt(document.getElementById('mp-margem').value)||60;
+  document.getElementById('mp-margem-val').textContent=margem+'%';
+  if(custo>0){
+    const preco=custo*(1+margem/100);
+    document.getElementById('mp-precoSug').textContent=`Preço sugerido: ${fmt(preco)}`;
+    document.getElementById('mp-preco').value=preco.toFixed(2);
+  }
+}
+
+let mpCat='venda';
+function setMpCat(c){
+  mpCat=c;
+  document.getElementById('mp-cat-venda').className='cat-btn'+(c==='venda'?' active':'');
+  document.getElementById('mp-cat-mkt').className='cat-btn'+(c==='mkt'?' active':'');
+}
+
+// ══════════════════════════════════════════════
+// PRODUCT SUGGESTIONS
+// ══════════════════════════════════════════════
+function updateProdSuggestions(){
+  const dl=document.getElementById('prodSuggestions');
+  dl.innerHTML=Object.values(products).map(p=>`<option value="${p.nome}">`).join('');
+}
+
+// ══════════════════════════════════════════════
+// CONFIRM / SAVE ENTRY
+// ══════════════════════════════════════════════
+function confirmar(){
+  if(!currentTipo){toast('Selecione o tipo');return}
+  const valor=parseFloat(document.getElementById('f-valor').value);
+  if(!valor||valor<=0){toast('Informe o valor');return}
+  const entry={
+    id:genId(),
+    data:document.getElementById('f-data').value||today,
+    descricao:document.getElementById('f-desc').value||'Lançamento',
+    valor,tipo:currentTipo,
+    produto:document.getElementById('f-prod').value.trim(),
+    quantidade:parseInt(document.getElementById('f-qty').value)||0,
+    catDesp:document.getElementById('f-catdesp').value,
+    cat:currentCat,
+    margem:parseInt(document.getElementById('f-margem').value)||60
+  };
+  processEntry(entry);
+  cancelarForm();
+  toast('✓ Lançamento registrado');
+  updateHeader();
+}
+
+function addManual(){
+  if(!mqTipo){toast('Selecione o tipo');return}
+  const valor=parseFloat(document.getElementById('mq-valor').value);
+  if(!valor||valor<=0){toast('Informe o valor');return}
+  const entry={
+    id:genId(),
+    data:document.getElementById('mq-data').value||today,
+    descricao:document.getElementById('mq-desc').value||'Lançamento',
+    valor,tipo:mqTipo,
+    produto:document.getElementById('mq-prod').value.trim(),
+    quantidade:parseInt(document.getElementById('mq-qty').value)||0,
+    catDesp:document.getElementById('mq-catdesp').value,
+    cat:mqCat,
+    margem:parseInt(document.getElementById('mq-margem').value)||60
+  };
+  processEntry(entry);
+  ['mq-valor','mq-desc','mq-prod','mq-qty'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mq-data').value=today;
+  toast('✓ Registrado');
+  updateHeader();
+}
+
+function processEntry(entry){
+  entries.push(entry);
+  entries.sort((a,b)=>a.data.localeCompare(b.data));
+  // Update stock
+  if((entry.tipo==='compra'||entry.tipo==='mkt')&&entry.produto&&entry.quantidade>0){
+    const k=entry.produto.toLowerCase().trim();
+    if(!products[k]){
+      const custo=(entry.quantidade>0?entry.valor/entry.quantidade:entry.valor);
+      const margem=entry.margem||60;
+      products[k]={
+        id:k,nome:entry.produto,
+        qty:0,totalCusto:0,
+        custo:custo,preco:custo*(1+margem/100),
+        margem,cat:entry.cat||'venda',emoji:'🏷️'
+      };
+    }
+    if(entry.cat==='mkt'){
+      products[k].qtyMkt=(products[k].qtyMkt||0)+entry.quantidade;
+    } else {
+      products[k].qty+=entry.quantidade;
+      products[k].totalCusto+=entry.valor;
+      if(products[k].qty>0) products[k].custo=products[k].totalCusto/products[k].qty;
+    }
+    save('products');
+  }
+  // If it's a sale and product specified, reduce stock
+  if(entry.tipo==='entrada'&&entry.produto&&entry.quantidade>0){
+    const k=entry.produto.toLowerCase().trim();
+    if(products[k]) products[k].qty=Math.max(0,products[k].qty-entry.quantidade);
+    save('products');
+  }
+  save('entries');
+}
+
+function cancelarForm(){
+  document.getElementById('previewWrap').style.display='none';
+  document.getElementById('mainForm').style.display='none';
+  document.getElementById('aiResultBox').style.display='none';
+  currentTipo='';
+}
+
+// ══════════════════════════════════════════════
+// PRODUCTS PAGE
+// ══════════════════════════════════════════════
+let prodFilter='todos';
+function filterProds(f){
+  prodFilter=f;
+  ['todos','venda','mkt','baixo'].forEach(x=>{
+    document.getElementById('ptab-'+x).className='tab-chip'+(x===f?' active':'');
+  });
+  renderProducts();
+}
+
+function renderProducts(){
+  updateProdSuggestions();
+  let items=Object.values(products);
+  if(prodFilter==='venda') items=items.filter(p=>p.cat!=='mkt');
+  if(prodFilter==='mkt') items=items.filter(p=>p.cat==='mkt');
+  if(prodFilter==='baixo') items=items.filter(p=>p.qty<=5);
+  const el=document.getElementById('prodList');
+  if(!items.length){el.innerHTML='<div class="empty"><div class="empty-icon">🧘</div><div class="empty-text">Nenhum produto encontrado</div></div>';return}
+  el.innerHTML=items.map(p=>{
+    const margem=p.preco&&p.custo>0?((p.preco-p.custo)/p.custo*100).toFixed(0):p.margem||'—';
+    let badge='';
+    if(p.cat==='mkt') badge='<span class="prod-badge badge-mkt">Marketing</span>';
+    else if(p.qty===0) badge='<span class="prod-badge badge-zero">Zerado</span>';
+    else if(p.qty<=5) badge='<span class="prod-badge badge-low">Baixo</span>';
+    else badge='<span class="prod-badge badge-stock">Estoque: '+p.qty+'</span>';
+    return `<div class="product-item">
+      <div class="prod-avatar">${p.emoji||'🏷️'}</div>
+      <div class="prod-info">
+        <div class="prod-name">${p.nome}</div>
+        <div class="prod-meta">Custo: ${fmt(p.custo||0)} · Margem: ${margem}%</div>
+        <div>${badge}</div>
+      </div>
+      <div class="prod-price">
+        <div class="prod-sale">${p.cat==='mkt'?'—':fmt(p.preco||0)}</div>
+        <div class="prod-cost">${p.cat==='mkt'?'Custo: '+fmt(p.custo||0):'Venda'}</div>
+        <div style="margin-top:4px;display:flex;gap:4px;justify-content:flex-end">
+          <button class="btn-sm" onclick="editProduct('${p.id}')">Editar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openAddProduct(){
+  document.getElementById('modalProductTitle').textContent='Novo Produto';
+  document.getElementById('mp-id').value='';
+  document.getElementById('mp-nome').value='';
+  document.getElementById('mp-custo').value='';
+  document.getElementById('mp-qty').value='';
+  document.getElementById('mp-margem').value='60';
+  document.getElementById('mp-margem-val').textContent='60%';
+  document.getElementById('mp-preco').value='';
+  document.getElementById('mp-precoSug').textContent='Preço sugerido: —';
+  document.getElementById('mp-emoji').value='';
+  setMpCat('venda');
+  openModal('modalProduct');
+}
+
+function editProduct(id){
+  const p=products[id];if(!p)return;
+  document.getElementById('modalProductTitle').textContent='Editar Produto';
+  document.getElementById('mp-id').value=id;
+  document.getElementById('mp-nome').value=p.nome;
+  document.getElementById('mp-custo').value=p.custo||'';
+  document.getElementById('mp-qty').value=p.qty||0;
+  document.getElementById('mp-margem').value=p.margem||60;
+  document.getElementById('mp-margem-val').textContent=(p.margem||60)+'%';
+  document.getElementById('mp-preco').value=p.preco||'';
+  document.getElementById('mp-emoji').value=p.emoji||'';
+  setMpCat(p.cat||'venda');
+  mpCalcPreco();
+  openModal('modalProduct');
+}
+
+function saveProduct(){
+  const nome=document.getElementById('mp-nome').value.trim();
+  if(!nome){toast('Informe o nome');return}
+  const id=document.getElementById('mp-id').value||nome.toLowerCase().trim();
+  const custo=parseFloat(document.getElementById('mp-custo').value)||0;
+  const preco=parseFloat(document.getElementById('mp-preco').value)||custo*(1+(parseInt(document.getElementById('mp-margem').value)||60)/100);
+  products[id]=Object.assign(products[id]||{id,totalCusto:0},{
+    id,nome,custo,preco,
+    qty:parseInt(document.getElementById('mp-qty').value)||0,
+    margem:parseInt(document.getElementById('mp-margem').value)||60,
+    cat:mpCat,
+    emoji:document.getElementById('mp-emoji').value||'🏷️'
+  });
+  save('products');
+  closeModal('modalProduct');
+  renderProducts();
+  toast('Produto salvo!');
+}
+
+// ══════════════════════════════════════════════
+// FLUXO PAGE
+// ══════════════════════════════════════════════
+let fluxoYM=currentYM();
+function renderFluxo(){
+  const months=allMonths();
+  // Tabs
+  document.getElementById('fluxoMonthTabs').innerHTML=months.map(ym=>{
+    const [y,m]=ym.split('-');
+    return `<div class="month-tab${ym===fluxoYM?' active':''}" onclick="setFluxoMonth('${ym}')">${MESES[parseInt(m)-1]} ${y}</div>`;
+  }).join('');
+  const ents=getMonthEntries(fluxoYM);
+  const recv=ents.filter(e=>e.tipo==='entrada').reduce((s,e)=>s+e.valor,0);
+  const spent=ents.filter(e=>e.tipo!=='entrada').reduce((s,e)=>s+e.valor,0);
+  const saldo=recv-spent;
+  const kEl=document.getElementById('fluxoKpis');
+  kEl.innerHTML=`
+    <div class="kpi"><div class="kpi-label">Receita</div><div class="kpi-val pos">${fmt(recv)}</div></div>
+    <div class="kpi"><div class="kpi-label">Saídas</div><div class="kpi-val neg">${fmt(spent)}</div></div>
+    <div class="kpi hero"><div class="kpi-label">Saldo do Mês</div><div class="kpi-val">${fmt(saldo)}</div><div class="kpi-sub">${saldo>=0?'Resultado positivo':'Resultado negativo'}</div></div>
+  `;
+  const list=document.getElementById('fluxoList');
+  if(!ents.length){list.innerHTML='<div class="empty"><div class="empty-icon">✨</div><div class="empty-text">Nenhum lançamento neste mês</div></div>';return}
+  const sorted=[...ents].reverse();
+  let running=0;
+  list.innerHTML=sorted.map(e=>{
+    const sign=e.tipo==='entrada'?1:-1;
+    running+=sign*e.valor;
+    const cls=e.tipo==='entrada'?'pos':'neg';
+    const typeLabel={entrada:'Venda',compra:'Compra',despesa:'Despesa',mkt:'Marketing'}[e.tipo]||e.tipo;
+    return `<div class="tx-item">
+      <div class="tx-dot ${e.tipo}"></div>
+      <div class="tx-body">
+        <div class="tx-desc">${e.descricao}</div>
+        <div class="tx-meta">${fmtD(e.data)} · ${typeLabel}${e.produto?' · '+e.produto:''}${e.catDesp&&e.tipo==='despesa'?' · '+e.catDesp:''}</div>
+      </div>
+      <div class="tx-amt ${cls}">${sign>0?'+':'-'}${fmt(e.valor)}</div>
+    </div>`;
+  }).join('');
+}
+function setFluxoMonth(ym){fluxoYM=ym;renderFluxo()}
+
+// ══════════════════════════════════════════════
+// METAS PAGE
+// ══════════════════════════════════════════════
+function renderMetas(){
+  const curYM=currentYM();
+  const [y,m]=curYM.split('-');
+  const meta=metas[curYM]||0;
+  const real=monthRevenue(curYM);
+  const pct=meta>0?Math.min(100,real/meta*100):0;
+  document.getElementById('metaCurrentContent').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+      <span style="font-family:var(--font-display);font-size:22px;font-style:italic">${MESES_FULL[parseInt(m)-1]} ${y}</span>
+      <span style="font-size:12px;color:var(--text2)">Meta: ${fmt(meta)}</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(1)}%"></div></div>
+      <div class="progress-labels"><span>R$ 0</span><strong>${pct.toFixed(0)}% atingido</strong><span>${fmt(meta)}</span></div>
+    </div>
+    <div class="meta-row" style="margin-top:12px">
+      <span class="meta-key">Realizado</span><span class="meta-val pos">${fmt(real)}</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Faltam</span><span class="meta-val ${meta-real>0?'neg':''}">${fmt(Math.max(0,meta-real))}</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Status</span>
+      <span class="meta-val ${real>=meta&&meta>0?'pos':''}">${meta===0?'Sem meta definida':real>=meta?'✓ Meta atingida':'Em andamento'}</span>
+    </div>
+  `;
+  // All months
+  const allYMs=Array.from({length:12},(_,i)=>{
+    const mo=(parseInt(m)-1+i)%12+1;
+    const yr=parseInt(y)+(parseInt(m)-1+i>=12?1:0);
+    return `${yr}-${String(mo).padStart(2,'0')}`;
+  });
+  document.getElementById('metaListContent').innerHTML=allYMs.map(ym=>{
+    const[yr,mo]=ym.split('-');
+    const mt=metas[ym]||0;
+    const rv=monthRevenue(ym);
+    const pctm=mt>0?Math.min(100,rv/mt*100):0;
+    return `<div class="meta-row">
+      <span class="meta-key">${MESES[parseInt(mo)-1]} ${yr}</span>
+      <div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end">
+        ${mt>0?`<div style="width:80px;height:4px;background:var(--off-white);border-radius:2px;overflow:hidden"><div style="width:${pctm}%;height:100%;background:var(--lavender)"></div></div>`:''}
+        <span class="meta-val ${rv>=mt&&mt>0?'pos':''}">${mt>0?fmt(mt):'<em style="color:var(--text3);font-style:italic;font-size:12px">sem meta</em>'}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openMetaEdit(){
+  const curYM=currentYM();
+  const [y,m]=curYM.split('-');
+  const allYMs=Array.from({length:12},(_,i)=>{
+    const mo=(parseInt(m)-1+i)%12+1;
+    const yr=parseInt(y)+(parseInt(m)-1+i>=12?1:0);
+    return `${yr}-${String(mo).padStart(2,'0')}`;
+  });
+  document.getElementById('metaFormContent').innerHTML=allYMs.map(ym=>{
+    const[yr,mo]=ym.split('-');
+    const val=metas[ym]||'';
+    return `<div class="form-group">
+      <label class="form-label">${MESES_FULL[parseInt(mo)-1]} ${yr}</label>
+      <input type="number" class="form-input" id="meta-${ym}" value="${val}" placeholder="0,00" step="100" inputmode="decimal">
+    </div>`;
+  }).join('');
+  openModal('modalMeta');
+}
+
+function saveMetas(){
+  document.querySelectorAll('[id^="meta-"]').forEach(el=>{
+    const ym=el.id.replace('meta-','');
+    const val=parseFloat(el.value)||0;
+    if(val>0) metas[ym]=val;
+    else delete metas[ym];
+  });
+  save('metas');
+  closeModal('modalMeta');
+  renderMetas();
+  toast('Metas salvas!');
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+let dashPeriod='mes';
+function setDashPeriod(p){
+  dashPeriod=p;
+  ['mes','trimestre','ano'].forEach(x=>document.getElementById('dash-'+x).className='period-tab'+(x===p?' active':''));
+  renderDash();
+}
+
+function getDashEntries(){
+  const now=new Date();
+  const curYM=currentYM();
+  if(dashPeriod==='mes') return entries.filter(e=>yearMonth(e.data)===curYM);
+  if(dashPeriod==='trimestre'){
+    const ms=[];
+    for(let i=2;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}
+    return entries.filter(e=>ms.includes(yearMonth(e.data)));
+  }
+  return entries.filter(e=>e.data&&e.data.startsWith(String(now.getFullYear())));
+}
+
+function renderDash(){
+  const ents=getDashEntries();
+  const receita=ents.filter(e=>e.tipo==='entrada').reduce((s,e)=>s+e.valor,0);
+  const compras=ents.filter(e=>e.tipo==='compra').reduce((s,e)=>s+e.valor,0);
+  const despesas=ents.filter(e=>e.tipo==='despesa').reduce((s,e)=>s+e.valor,0);
+  const mktCost=ents.filter(e=>e.tipo==='mkt').reduce((s,e)=>s+e.valor,0);
+  const impostos=ents.filter(e=>e.tipo==='despesa'&&e.catDesp==='imposto').reduce((s,e)=>s+e.valor,0);
+  const totalSaidas=compras+despesas+mktCost;
+  const lucro=receita-totalSaidas;
+  const margem=receita>0?(lucro/receita*100):0;
+
+  // Header update
+  document.getElementById('h-mes').textContent=fmtShort(receita);
+  const hl=document.getElementById('h-lucro');
+  hl.textContent=fmtShort(lucro);
+  hl.className='header-kpi-val '+(lucro>=0?'pos':'neg');
+
+  // KPIs
+  document.getElementById('dashKpis').innerHTML=`
+    <div class="kpi"><div class="kpi-label">Receita</div><div class="kpi-val pos">${fmt(receita)}</div></div>
+    <div class="kpi"><div class="kpi-label">Total Custos</div><div class="kpi-val neg">${fmt(totalSaidas)}</div></div>
+    <div class="kpi"><div class="kpi-label">Margem</div><div class="kpi-val ${margem>=0?'pos':'neg'}">${margem.toFixed(1)}%</div></div>
+    <div class="kpi hero"><div class="kpi-label">Lucro Líquido</div><div class="kpi-val">${fmt(lucro)}</div><div class="kpi-sub">${lucro>=0?'Negócio lucrativo':'Resultado negativo — revise custos'}</div></div>
+  `;
+
+  // Bar chart by month
+  const months=allMonths().slice(-6);
+  const maxVal=Math.max(...months.map(ym=>Math.max(monthRevenue(ym),monthExpenses(ym))),1);
+  document.getElementById('barChart').innerHTML=months.map(ym=>{
+    const[y,m]=ym.split('-');
+    const rv=monthRevenue(ym),ex=monthExpenses(ym),pr=rv-ex;
+    const rh=Math.max(4,rv/maxVal*90),eh=Math.max(4,ex/maxVal*90),ph=Math.max(2,Math.abs(pr)/maxVal*90);
+    return `<div class="bar-col">
+      <div style="display:flex;gap:2px;align-items:flex-end;height:90px">
+        <div class="bar-fill" style="flex:1;height:${rh}px;background:var(--lavender-mid)"></div>
+        <div class="bar-fill" style="flex:1;height:${eh}px;background:var(--rose)"></div>
+        <div class="bar-fill" style="flex:1;height:${ph}px;background:${pr>=0?'#70c090':'#f09090'}"></div>
+      </div>
+      <div class="bar-label">${MESES[parseInt(m)-1]}</div>
+    </div>`;
+  }).join('');
+
+  // DRE
+  const taxAuto=receita*taxRate();
+  const taxTotal=impostos||taxAuto;
+  const lucroLiq=receita-compras-despesas-mktCost;
+  document.getElementById('dreContent').innerHTML=`
+    <div class="dre-row"><span class="dre-label">(+) Receita Bruta de Vendas</span><span class="dre-val pos">${fmt(receita)}</span></div>
+    <div class="dre-row"><span class="dre-label">(-) CMV / Compras de Estoque</span><span class="dre-val neg">(${fmt(compras)})</span></div>
+    <div class="dre-row"><span class="dre-label">(-) Despesas Operacionais</span><span class="dre-val neg">(${fmt(despesas)})</span></div>
+    <div class="dre-row"><span class="dre-label">(-) Marketing / Influência</span><span class="dre-val neg">(${fmt(mktCost)})</span></div>
+    <div class="dre-row total"><span class="dre-label">(=) LUCRO BRUTO</span><span class="dre-val ${receita-compras>=0?'pos':'neg'}">${fmt(receita-compras-mktCost)}</span></div>
+    <div class="dre-row"><span class="dre-label">  Impostos estimados <span class="tag tag-tax">${(taxRate()*100).toFixed(0)}%</span></span><span class="dre-val neg">(${fmt(taxTotal)})</span></div>
+    <div class="dre-row total" style="border-top:2px solid var(--border);padding-top:12px"><span class="dre-label">(=) LUCRO LÍQUIDO</span><span class="dre-val ${lucroLiq>=0?'pos':'neg'}">${fmt(lucroLiq)}</span></div>
+  `;
+
+  // Diagnóstico + Projeção
+  const curYM=currentYM();
+  const metaM=metas[curYM]||0;
+  const revM=monthRevenue(curYM);
+  const msgs=[];
+  if(lucro>=0) msgs.push({ico:'✓',txt:`Negócio lucrativo com margem de ${margem.toFixed(1)}%.`,ok:true});
+  else msgs.push({ico:'⚠',txt:`Resultado negativo. Aumente vendas ou reduza custos em ${fmt(Math.abs(lucro))}.`,ok:false});
+  if(metaM>0){
+    const pctM=revM/metaM*100;
+    msgs.push({ico:'🎯',txt:`Meta do mês: ${pctM.toFixed(0)}% atingida (${fmt(revM)} de ${fmt(metaM)}).`,ok:pctM>=100});
+  }
+  // Projeção anual simples
+  const mesesComDados=allMonths().filter(ym=>monthRevenue(ym)>0).length||1;
+  const mediaM=entries.filter(e=>e.tipo==='entrada').reduce((s,e)=>s+e.valor,0)/mesesComDados;
+  if(mediaM>0) msgs.push({ico:'📈',txt:`Projeção anual de receita: ${fmt(mediaM*12)} (baseado na média mensal de ${fmt(mediaM)}).`,ok:true});
+  const stockItems=Object.values(products).filter(p=>p.qty<=5&&p.cat!=='mkt');
+  if(stockItems.length) msgs.push({ico:'📦',txt:`${stockItems.length} produto(s) com estoque baixo: ${stockItems.map(p=>p.nome).slice(0,3).join(', ')}.`,ok:false});
+  document.getElementById('diagContent').innerHTML=msgs.map(m=>`
+    <div class="alert-box ${m.ok?'alert-success':'alert-warn'}" style="margin-bottom:8px">
+      <strong>${m.ico}</strong> ${m.txt}
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════
+function loadCfgUI(){
+  document.getElementById('cfg-regime').value=cfg.regime||'simples6';
+  document.getElementById('cfg-mkt-taxa').value=cfg.mktTaxa||15;
+  document.getElementById('cfg-gateway').value=cfg.gateway||3.5;
+}
+function saveCfg(){
+  cfg.regime=document.getElementById('cfg-regime').value;
+  cfg.mktTaxa=parseFloat(document.getElementById('cfg-mkt-taxa').value)||15;
+  cfg.gateway=parseFloat(document.getElementById('cfg-gateway').value)||3.5;
+  save('cfg');
+}
+
+// ══════════════════════════════════════════════
+// HEADER
+// ══════════════════════════════════════════════
+function updateHeader(){
+  const curYM=currentYM();
+  const rv=monthRevenue(curYM);
+  const lq=rv-monthExpenses(curYM);
+  document.getElementById('h-mes').textContent=fmtShort(rv);
+  const hl=document.getElementById('h-lucro');
+  hl.textContent=fmtShort(lq);
+  hl.className='header-kpi-val '+(lq>=0?'pos':'neg');
+}
+
+// ══════════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(el=>{
+  el.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+});
+
+// ══════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+loadAll();
+document.getElementById('f-data').value=today;
+document.getElementById('mq-data').value=today;
+loadCfgUI();
+updateHeader();
+
+// Service Worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
